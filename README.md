@@ -81,58 +81,60 @@
 🔄 Максимальное количество тактов
 
 ###  📁 Структура проекта
-text
-island-simulation/
-│
-├── src/
-│   ├── config/                         # Конфигурация и настройки
-│   │   ├── SimulationConfig.java       # Все параметры симуляции
-│   │   └── SetupWizard.java            # Интерактивный ввод параметров
-│   │
-│   ├── model/
-│   │   └── update/                     # Основная модель
-│   │       ├── AnimalKind.java         # Enum со всеми видами животных
-│   │       ├── Animal.java             # Абстрактный класс животного
-│   │       ├── Herbivore.java          # Травоядные (абстрактный)
-│   │       ├── Predator.java           # Хищники (абстрактный)
-│   │       ├── Cell.java               # Клетка острова
-│   │       ├── Island.java             # Остров (матрица клеток)
-│   │       │
-│   │       ├── herbivores/             # Конкретные травоядные
-│   │       │   ├── Rabbit.java
-│   │       │   ├── Deer.java
-│   │       │   ├── Horse.java
-│   │       │   ├── Duck.java
-│   │       │   ├── Mouse.java
-│   │       │   ├── Goat.java
-│   │       │   ├── Sheep.java
-│   │       │   ├── Boar.java
-│   │       │   ├── Buffalo.java
-│   │       │   └── Caterpillar.java
-│   │       │
-│   │       └── predators/              # Конкретные хищники
-│   │           ├── Wolf.java
-│   │           ├── Bear.java
-│   │           ├── Fox.java
-│   │           ├── Boa.java
-│   │           └── Eagle.java
-│   │
-│   ├── service/                        # Сервисный слой
-│   │   ├── MoveService.java            # Логика движения
-│   │   ├── EatService.java             # Логика питания
-│   │   ├── EatTable.java               # Таблица "кто кого ест"
-│   │   ├── ReproduceService.java       # Логика размножения
-│   │   ├── PlantGrowthService.java     # Рост травы
-│   │   └── StatisticsService.java      # Сбор и вывод статистики
-│   │
-│   ├── pool/                           # Пулы потоков
-│   │   ├── ScheduledTaskManager.java   # ScheduledThreadPool
-│   │   └── AnimalTaskExecutor.java     # FixedThreadPool для животных
-│   │
-│   └── Main.java                       # Точка входа
-│
-├── .gitignore                          # Исключения для Git
-└── README.md                           # Документация
+
+
+    island-simulation/
+    │
+    ├── src/
+    │   ├── config/                         # Конфигурация и настройки
+    │   │   ├── SimulationConfig.java       # Все параметры симуляции
+    │   │   └── SetupWizard.java            # Интерактивный ввод параметров
+    │   │
+    │   ├── model/
+    │   │   └── update/                     # Основная модель
+    │   │       ├── AnimalKind.java         # Enum со всеми видами животных
+    │   │       ├── Animal.java             # Абстрактный класс животного
+    │   │       ├── Herbivore.java          # Травоядные (абстрактный)
+    │   │       ├── Predator.java           # Хищники (абстрактный)
+    │   │       ├── Cell.java               # Клетка острова
+    │   │       ├── Island.java             # Остров (матрица клеток)
+    │   │       │
+    │   │       ├── herbivores/             # Конкретные травоядные
+    │   │       │   ├── Rabbit.java
+    │   │       │   ├── Deer.java
+    │   │       │   ├── Horse.java
+    │   │       │   ├── Duck.java
+    │   │       │   ├── Mouse.java
+    │   │       │   ├── Goat.java
+    │   │       │   ├── Sheep.java
+    │   │       │   ├── Boar.java
+    │   │       │   ├── Buffalo.java
+    │   │       │   └── Caterpillar.java
+    │   │       │
+    │   │       └── predators/              # Конкретные хищники
+    │   │           ├── Wolf.java
+    │   │           ├── Bear.java
+    │   │           ├── Fox.java
+    │   │           ├── Boa.java
+    │   │           └── Eagle.java
+    │   │
+    │   ├── service/                        # Сервисный слой
+    │   │   ├── MoveService.java            # Логика движения
+    │   │   ├── EatService.java             # Логика питания
+    │   │   ├── EatTable.java               # Таблица "кто кого ест"
+    │   │   ├── ReproduceService.java       # Логика размножения
+    │   │   ├── PlantGrowthService.java     # Рост травы
+    │   │   └── StatisticsService.java      # Сбор и вывод статистики
+    │   │
+    │   ├── pool/                           # Пулы потоков
+    │   │   ├── ScheduledTaskManager.java   # ScheduledThreadPool
+    │   │   └── AnimalTaskExecutor.java     # FixedThreadPool для животных
+    │   │
+    │   └── Main.java                       # Точка входа
+    │
+    ├── .gitignore                          # Исключения для Git
+    └── README.md                           # Документация
+
 ### 🛠️ Технологии
 Java 17 — язык программирования
 
@@ -174,11 +176,13 @@ Collections Framework — HashMap, EnumMap, ArrayList
 🌿	Трава
 ⬜	Пустая клетка
 ### 🔄 Жизненный цикл животного
-text
-Рождение → Питание → Движение → Голод → Смерть
-↑                                    ↓
-└────────── Размножение ←───────────┘
-Условия для действий:
+
+    Рождение → Питание → Движение → Голод → Смерть
+    
+    ↑                                            ↓
+    
+         └────────── Размножение ←───────────┘
+               Условия для действий:
 
 🍽️ Питание — если в клетке есть еда (трава или другое животное)
 
